@@ -80,7 +80,8 @@ MCP 的 streamable-HTTP 传输里，`mcp-session-id` 由服务端在 `initialize
 | `MCP_HEALER_DEBUG` | `=1` 时把诊断日志打到 stderr | 关 |
 
 缓存文件名按上游 URL 的哈希派生，所以**不同上游不会共用一份缓存**。
-路径相对**脚本位置**解析，不依赖当前工作目录——不同客户端的 cwd 常常不一样。
+key 与缓存的默认位置都在 `~/.mcp-session-healer/` 下，**与当前工作目录无关**——
+不同 MCP 客户端的 cwd 常常不一样，不能靠 cwd 推导路径。
 
 **上游要不要认证由上游决定**：拿不到 key 时代理不会硬性失败，只是不发 `Authorization` 头。
 
