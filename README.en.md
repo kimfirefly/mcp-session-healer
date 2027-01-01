@@ -87,8 +87,9 @@ Add a stdio server to your MCP client configuration:
 | `MCP_HEALER_DEBUG` | Set to `1` for diagnostics on stderr | off |
 
 The cache filename is derived from a hash of the upstream URL, so **different upstreams never
-share a cache**. Paths are resolved relative to **the script location**, not the current
-working directory — clients often run with different cwds.
+share a cache**. The default key and cache locations live under `~/.mcp-session-healer/` and
+are therefore **independent of the current working directory** — MCP clients often run with
+different cwds, so paths must not be derived from cwd.
 
 **Whether the upstream needs auth is the upstream's decision**: when no key is available the
 proxy does not hard-fail, it simply omits the `Authorization` header.
