@@ -1,0 +1,32 @@
+{
+  "name": "mcp-session-healer",
+  "version": "1.0.0",
+  "description": "A stdio-to-streamable-HTTP MCP proxy that heals expired sessions and falls back to a cached tool list when the upstream is unavailable.",
+  "type": "module",
+  "main": "src/mcp-session-healer.mjs",
+  "bin": {
+    "mcp-session-healer": "src/mcp-session-healer.mjs"
+  },
+  "files": [
+    "src/",
+    "README.md",
+    "README.en.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "node --test test/mcp-session-healer.test.mjs"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "streamable-http",
+    "stdio",
+    "proxy",
+    "session"
+  ],
+  "license": "MIT",
+  "author": "kimfirefly",
+  "engines": {
+    "node": ">=18.17"
+  }
+}
