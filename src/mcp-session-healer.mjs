@@ -42,10 +42,10 @@ import { createHash } from "node:crypto";
 import { existsSync, readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import { homedir } from "node:os";
 import { dirname, join } from "node:path";
-import { fileURLToPath } from "node:url";
 import readline from "node:readline";
 
-const HERE = dirname(fileURLToPath(import.meta.url));
+// 所有默认路径都落在用户主目录下的固定子目录里，
+// **不依赖当前工作目录**——不同 MCP 客户端的 cwd 常常不一样。
 const HOME_DIR = join(homedir(), ".mcp-session-healer");
 
 const UPSTREAM = (process.env.MCP_UPSTREAM_URL || "").trim();
